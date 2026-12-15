@@ -1,80 +1,27 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The System Flow | zalizman.se</title>
-  <meta name="description" content="Hur hela ZaliMatrix-ekosystemet seglar: signal → 44 filter → AI-port → exekvering → kontroll.">
+  <meta name="description" content="How the ZaliMatrix ecosystem sails end-to-end: cTrader signal → 45 filter blocks → multi-provider AI gate → execution → TradeControl and logging.">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-  <style>
-    :root {
-      --bg: #0a1524; --bg-soft: #0f1f35; --surface: #132239; --surface-2: #182b47;
-      --border: #24395c; --fg: #e9eef6; --muted: #9db0c9;
-      --brass: #d9a93c; --brass-bright: #f0c96a; --rope: #b98c4a; --sea: #4da3ff;
-      --maxw: 1120px; --font-display: Georgia, 'Times New Roman', serif;
-      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-body); background:
-      radial-gradient(1100px 500px at 80% -8%, rgba(77,163,255,.10), transparent 60%),
-      radial-gradient(800px 400px at 10% 0%, rgba(217,169,60,.08), transparent 55%),
-      var(--bg); color: var(--fg); line-height: 1.65; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--brass-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-    .rope-line { height: 3px; border: 0; margin: 0; background: repeating-linear-gradient(115deg, var(--rope) 0 14px, var(--brass) 14px 22px, var(--rope) 22px 36px); opacity: .55; }
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,21,36,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .site-header .wrap { display: flex; align-items: center; gap: 18px; padding: 10px 22px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .12em; color: var(--fg); font-size: 1rem; }
-    .brand:hover { text-decoration: none; }
-    .brand img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--rope); }
-    nav.main-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    nav.main-nav a { color: var(--muted); padding: 8px 12px; border-radius: 8px; font-size: .95rem; }
-    nav.main-nav a:hover { color: var(--fg); background: var(--bg-soft); text-decoration: none; }
-    nav.main-nav a.active { color: var(--brass-bright); }
-    .btn { display: inline-block; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: .9rem; }
-    .btn-brass { background: linear-gradient(135deg, var(--brass), var(--rope)); color: #10192b; }
-    nav.main-nav a.btn-brass { color: #10192b; }
-    .page-hero { padding: 52px 0 40px; text-align: center; }
-    .page-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 0 0 12px; }
-    .page-hero p { color: var(--muted); max-width: 680px; margin: 0 auto; }
-    section { padding: 48px 0; }
-    .section-soft { background: rgba(19,34,57,.45); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin: 30px 0 18px; }
-    .flow-step { flex: 1 1 170px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 16px 18px; position: relative; min-width: 160px; }
-    .flow-num { position: absolute; top: -14px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--rope); color: #10192b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; }
-    .flow-step h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; margin: 8px 0 6px; }
-    .flow-step p { margin: 0; font-size: .9rem; color: var(--muted); }
-    .flow-arrow { align-self: center; width: 26px; height: 2px; background: var(--rope); position: relative; flex: 0 0 26px; }
-    .flow-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 9px solid var(--rope); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-    .flow-note { color: var(--muted); font-size: .92rem; text-align: center; margin: 18px 0 0; }
-    .deep { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
-    .deep .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
-    .deep h3 { font-family: var(--font-display); font-weight: 400; margin: 0 0 10px; font-size: 1.15rem; color: var(--brass-bright); }
-    .deep p { margin: 0; font-size: .95rem; }
-    .site-footer { padding: 30px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .footer-note { flex-basis: 100%; font-size: .8rem; opacity: .8; }
-    @media (max-width: 900px) { .flow { flex-direction: column; } .flow-arrow { width: 2px; height: 22px; align-self: center; flex-basis: 22px; } .flow-arrow::after { right: auto; top: auto; bottom: -1px; left: -4px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 9px solid var(--rope); border-bottom: 0; } .deep { grid-template-columns: 1fr; } }
-    @media (max-width: 600px) { .site-header .wrap { flex-wrap: wrap; } nav.main-nav { margin-left: 0; width: 100%; justify-content: center; } }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="images/logo.jpg" alt="Zalizman">
+      <img src="images/logo.jpg" alt="Zalizman — the rooster captain at the helm">
       <span>ZALIZMAN</span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">Hem</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
       <a href="cbots.html">cBots</a>
       <a href="matrix.html">Matrix</a>
-      <a href="flow.html" class="active">Flow</a>
-      <a href="https://payhip.com/ZalizmanTrading" class="btn btn-brass" target="_blank" rel="noopener">Buy on Payhip</a>
+      <a href="flow.html" class="active" aria-current="page">Flow</a>
+      <a href="pics.html">Gallery</a>
     </nav>
   </div>
 </header>
@@ -82,8 +29,9 @@
 
 <section class="page-hero">
   <div class="wrap">
+    <span class="eyebrow">End-to-End Architecture</span>
     <h1>How the whole system sails</h1>
-    <p>From chart to order — every step guarded, every decision logged.</p>
+    <p>From cTrader chart line to validated order — every step modular, every risk rule explicit, and every decision logged in SQLite.</p>
   </div>
 </section>
 
@@ -93,56 +41,96 @@
       <div class="flow-step">
         <span class="flow-num">1</span>
         <h3>Signal</h3>
-        <p>Indikator &amp; cBots ser setupen — prisaction, valutastyrka, gaps eller trendlinjer.</p>
+        <p>LineHelper_Pro, GapTrader, FutureTrader, or MatrixBasket Hybrid spots a setup from boxes, trendlines, or currency strength.</p>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
       <div class="flow-step">
         <span class="flow-num">2</span>
-        <h3>44 filter</h3>
-        <p>The validation server scores every signal through 44 rule blocks — session, trend, strength, PSAR, risk.</p>
+        <h3>45 Filters</h3>
+        <p>ZALIZMAN DASH v9 scores the signal across 45 Plus / Minus / Fail blocks — core zones, sessions, patterns, PSAR, FVG, and risk.</p>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
       <div class="flow-step">
         <span class="flow-num">3</span>
-        <h3>AI-port</h3>
-        <p>An AI model makes the final call — ALLOW or BLOCK — with SL &amp; TP calculated. Auto-fallback keeps it online.</p>
+        <h3>AI Gate</h3>
+        <p>Signal AI (Groq LLaMA 3.3, with Kimi, OpenRouter &amp; MiniMax fallback) reviews full context and returns APPROVE or BLOCK.</p>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
       <div class="flow-step">
         <span class="flow-num">4</span>
-        <h3>Exekvering</h3>
-        <p>The cBot opens the trade with SL/TP already set — one position per pair, spread and session guarded.</p>
+        <h3>Execution</h3>
+        <p>The cBot opens the order in cTrader with SL/TP attached — spread, daily cap, direction bias, and runaway protection checked.</p>
       </div>
-      <div class="flow-arrow"></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
       <div class="flow-step">
         <span class="flow-num">5</span>
-        <h3>Kontroll</h3>
-        <p>TradeControl Dashboard watches live PnL — break-even, close commands and Telegram alerts.</p>
+        <h3>Control</h3>
+        <p>TradeControl Dashboard, Dash v9 Trade Checks, and Telegram alerts track live PnL, break-even, and per-block analytics.</p>
       </div>
     </div>
-    <p class="flow-note">Every decision is logged — what came in, what it passed, what the AI decided. You can watch your system think.</p>
+    <p class="flow-note">Every decision is logged — what came in, which blocks passed or failed, and what the AI decided. You can watch your system think.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="deep">
+    <div class="grid-2">
       <div class="info-card">
-        <h3>Valfritt, aldrig krav</h3>
-        <p>Each step also works standalone. Running just GapTrader without a server? Fine. Running the full ecosystem? Every signal is guarded all the way. The flow is an enhancement, not a dependency.</p>
+        <h3>Optional, never mandatory</h3>
+        <p>Every piece works standalone. Want to run GapTrader directly on hand-drawn LineHelper_Pro boxes with no server? Toggle <code>Enable Server Check</code> off and it runs 100% locally inside cTrader. Turn it on when you want the 45-block + AI layer watching every trigger.</p>
       </div>
       <div class="info-card">
-        <h3>Fallback genom hela kedjan</h3>
-        <p>The AI gate has provider fallback (glm → groq → kimi). The server has openclaw_fallback=configurable. The cBot has a ReadFromServer guard. If one link goes down, the next takes over — or the trade is blocked safely.</p>
+        <h3>Fallback through the whole chain</h3>
+        <p>The AI layer supports automatic provider switching across <strong>Groq (LLaMA 3.3)</strong>, <strong>Kimi</strong>, <strong>OpenRouter</strong>, and <strong>MiniMax</strong>, plus configurable on-error fallback. On the cTrader side, cBots include configurable server timeouts and a <code>Bypass if Server Down</code> guard so outages behave predictably.</p>
       </div>
       <div class="info-card">
-        <h3>Full traceability</h3>
-        <p>The trade_checks table logs every signal: which of the 44 blocks it passed/failed, the AI's confidence, response time. The dashboard's "Trade Check Analytics" gives win-rate per block — you can see which rules actually protect you.</p>
+        <h3>Full traceability in Trade Checks</h3>
+        <p>The SQLite <code>trade_checks</code> table records every incoming signal: pair, bot, score, which of the 45 blocks passed or failed, AI verdict, and response time. Dash v9's Analytics view turns that log into per-block performance insights so you can see which filters genuinely protect the account.</p>
       </div>
       <div class="info-card">
-        <h3>Two modes, one philosophy</h3>
-        <p>Standalone cBot = lines, levels, price. ZaliMatrix = 44 filters + AI context. Same philosophy in both: no trade without a protocol saying yes — the protocol is just bigger in the ecosystem.</p>
+        <h3>Two modes, one discipline</h3>
+        <p>Standalone cBots enforce clean price-action rules on the chart. The full ZaliMatrix stack adds multi-pair awareness, Blocked Pairs wildcards, Direction Bias, Runaway Protection, Zone Clustering, and AI context. Same principle in both: no trade without a clear protocol saying yes.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rope-line">
+
+<section class="section-soft">
+  <div class="wrap">
+    <h2 class="section-title">Chart trigger meets server audit</h2>
+    <p class="section-sub">A real look at both ends of the pipeline — cTrader sending the box check on the left, and ZALIZMAN DASH v9 logging every pass and block on the right.</p>
+    <div class="grid-2">
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="GapTrader_ServerEdition in cTrader configured with Server Check URL, 8000ms timeout, and 90-second Box Sync to Dash v9.">
+          <img src="images/gap.jpg" alt="GapTrader ServerEdition chart and server parameters" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Step 1 &amp; 4 — cTrader Execution</strong>
+          GapTrader watches the BLUE entry box and syncs with the validation server before placing an order.
+        </figcaption>
+      </figure>
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 Trade Checks log auditing every incoming signal from MX_MAIN and MX_CONT with score and passed/failed block counts.">
+          <img src="images/checks.jpg" alt="ZALIZMAN DASH v9 Trade Checks audit log" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Step 2 &amp; 5 — Dash v9 Audit Log</strong>
+          Every evaluated signal is recorded with bot name, score, approval status, and <code>✓</code> / <code>✗</code> block breakdown.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Explore each half of the fleet</h2>
+    <p>Dive deeper into the cTrader cBots and 8-color chart tools, or inspect all 45 validation blocks in Dash v9.</p>
+    <div class="cta-row">
+      <a class="btn btn-brass" href="cbots.html">Explore cBots</a>
+      <a class="btn btn-ghost" href="matrix.html">Explore Matrix Dash v9</a>
     </div>
   </div>
 </section>
@@ -150,11 +138,15 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 zalizman.se</span>
-    <span><a href="https://payhip.com/ZalizmanTrading" target="_blank" rel="noopener">Payhip</a> · <a href="mailto:zalizman@pm.me">zalizman@pm.me</a></span>
-    <span class="footer-note">Hobby project — runs on a demo account. Trading involves risk; past performance is not indicative of future results.</span>
+    <span class="footer-links">
+      <a href="https://github.com/zalizman" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:zalizman@pm.me">zalizman@pm.me</a>
+    </span>
+    <span class="footer-note">Personal hobby project — built and tested on a cTrader demo account. Not financial advice; trading involves risk.</span>
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>
-
