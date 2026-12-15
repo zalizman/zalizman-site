@@ -1,71 +1,27 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galleri | zalizman.se</title>
-  <meta name="description" content="Galleri: snapshots av ZaliMatrix-strategier, valideringsserverns statistik och cBots i aktion.">
+  <title>Gallery — Dash v9, cTrader Charts &amp; Emblems | zalizman.se</title>
+  <meta name="description" content="Real screenshots from ZALIZMAN DASH v9 (45 filter blocks, Trade Checks, Config, AI Assistant), cTrader charts (GapTrader &amp; LineHelper_Pro), and maritime tool emblems.">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-  <style>
-    :root {
-      --bg: #0a1524; --bg-soft: #0f1f35; --surface: #132239; --surface-2: #182b47;
-      --border: #24395c; --fg: #e9eef6; --muted: #9db0c9;
-      --brass: #d9a93c; --brass-bright: #f0c96a; --rope: #b98c4a; --sea: #4da3ff;
-      --maxw: 1120px; --font-display: Georgia, 'Times New Roman', serif;
-      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-body); background:
-      radial-gradient(1100px 500px at 80% -8%, rgba(77,163,255,.10), transparent 60%),
-      radial-gradient(800px 400px at 10% 0%, rgba(217,169,60,.08), transparent 55%),
-      var(--bg); color: var(--fg); line-height: 1.65; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--brass-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-    .rope-line { height: 3px; border: 0; margin: 0; background: repeating-linear-gradient(115deg, var(--rope) 0 14px, var(--brass) 14px 22px, var(--rope) 22px 36px); opacity: .55; }
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,21,36,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .site-header .wrap { display: flex; align-items: center; gap: 18px; padding: 10px 22px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .12em; color: var(--fg); font-size: 1rem; }
-    .brand:hover { text-decoration: none; }
-    .brand img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--rope); }
-    nav.main-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    nav.main-nav a { color: var(--muted); padding: 8px 12px; border-radius: 8px; font-size: .95rem; }
-    nav.main-nav a:hover { color: var(--fg); background: var(--bg-soft); text-decoration: none; }
-    nav.main-nav a.active { color: var(--brass-bright); }
-    .btn { display: inline-block; padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: .9rem; }
-    .btn-brass { background: linear-gradient(135deg, var(--brass), var(--rope)); color: #10192b; }
-    nav.main-nav a.btn-brass { color: #10192b; }
-    .page-hero { padding: 52px 0 40px; text-align: center; }
-    .page-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 0 0 12px; }
-    .page-hero p { color: var(--muted); max-width: 680px; margin: 0 auto; }
-    section { padding: 48px 0; }
-    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform .15s ease, border-color .15s ease; }
-    .gallery figure:hover { transform: translateY(-3px); border-color: var(--rope); }
-    .gallery img { width: 100%; }
-    .gallery figcaption { padding: 12px 16px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
-    .site-footer { padding: 30px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .footer-note { flex-basis: 100%; font-size: .8rem; opacity: .8; }
-    @media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } .site-header .wrap { flex-wrap: wrap; } nav.main-nav { margin-left: 0; width: 100%; justify-content: center; } }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="images/logo.jpg" alt="Zalizman">
+      <img src="images/logo.jpg" alt="Zalizman — the rooster captain at the helm">
       <span>ZALIZMAN</span>
     </a>
-    <nav class="main-nav">
-      <a href="index.html">Hem</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
       <a href="cbots.html">cBots</a>
       <a href="matrix.html">Matrix</a>
-      <a href="pics.html" class="active">Galleri</a>
-      <a href="https://payhip.com/ZalizmanTrading" class="btn btn-brass" target="_blank" rel="noopener">Buy on Payhip</a>
+      <a href="flow.html">Flow</a>
+      <a href="pics.html" class="active" aria-current="page">Gallery</a>
     </nav>
   </div>
 </header>
@@ -73,22 +29,167 @@
 
 <section class="page-hero">
   <div class="wrap">
-    <h1>Galleri</h1>
-    <p>Snapshots av strategier, valideringsserverns statistik och cBots i aktion.</p>
+    <span class="eyebrow">Real Screenshots &amp; Artwork</span>
+    <h1>Gallery</h1>
+    <p>Actual captures from ZALIZMAN DASH v9 and cTrader alongside the maritime tool emblems. Filter by category or click any image to inspect full size.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="gallery">
-      <figure><img src="images/dash1.jpg" alt="TradeControl dashboard" loading="lazy"><figcaption>TradeControl Dashboard — live PnL overview</figcaption></figure>
-      <figure><img src="images/dash2.jpg" alt="TradeControl dashboard detalj" loading="lazy"><figcaption>TradeControl Dashboard — risk &amp; korrelationsvy</figcaption></figure>
-      <figure><img src="images/ai-validator.jpg" alt="Matrix Validation Server" loading="lazy"><figcaption>Matrix Validation Server — 44 filter blocks at work</figcaption></figure>
-      <figure><img src="images/matrix-indicator.jpg" alt="MatrixBasket indikator" loading="lazy"><figcaption>MatrixBasket — multi-currency strength H4/H1</figcaption></figure>
-      <figure><img src="images/gaptrader.jpg" alt="GapTrader" loading="lazy"><figcaption>GapTrader — box entries in range markets</figcaption></figure>
-      <figure><img src="images/futuretrader.jpg" alt="FutureTrader" loading="lazy"><figcaption>FutureTrader — trendline entries</figcaption></figure>
-      <figure><img src="images/linehelper.jpg" alt="LineHelper Pro" loading="lazy"><figcaption>LineHelper Pro — trigger lines on the chart</figcaption></figure>
-      <figure><img src="images/gap.jpg" alt="Gap-detektion" loading="lazy"><figcaption>Gap detection — unfilled price gaps in focus</figcaption></figure>
+    <div id="gallery-filters" class="filter-bar" role="group" aria-label="Filter gallery by category">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-filter="dash" aria-pressed="false">Dash v9 &amp; Server</button>
+      <button type="button" class="filter-btn" data-filter="ctrader" aria-pressed="false">cTrader Charts</button>
+      <button type="button" class="filter-btn" data-filter="emblems" aria-pressed="false">Maritime Emblems</button>
+    </div>
+
+    <div id="gallery-grid" class="gallery">
+      <!-- Dash v9 & Server screenshots (uncropped) -->
+      <figure class="gallery-shot" data-category="dash">
+        <div class="gallery-media" data-lightbox data-caption="ZALIZMAN DASH v9 — Block Filters (45 blocks): Core zone &amp; trend filters and Session &amp; Time rules with Plus / Minus / Fail scoring.">
+          <img src="images/dash1.jpg" alt="ZALIZMAN DASH v9 Block Filters top view" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Dash v9 &amp; Server</span>
+          <strong>Block Filters — Core &amp; Session (45 Blocks)</strong>
+          Configurable weights, parameters, Required flags, and Plus / Minus / Fail scoring per signal type.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-shot" data-category="dash">
+        <div class="gallery-media" data-lightbox data-caption="ZALIZMAN DASH v9 — Technical, Pattern, PSAR, FVG &amp; Risk filter blocks with Min Score 32 / max 59.">
+          <img src="images/dash2.jpg" alt="ZALIZMAN DASH v9 Technical, PSAR, FVG and Risk blocks" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Dash v9 &amp; Server</span>
+          <strong>Block Filters — Patterns, PSAR, FVG &amp; Risk</strong>
+          H1+H4 agreement, candlestick &amp; chart patterns, PSAR flip timing (3–8 bars), fresh FVG, spread, and news guards.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-shot" data-category="dash">
+        <div class="gallery-media" data-lightbox data-caption="ZALIZMAN DASH v9 — Trade Checks log showing timestamp, pair, direction, bot (MX_MAIN / MX_CONT), score, status, and block counts.">
+          <img src="images/checks.jpg" alt="ZALIZMAN DASH v9 Trade Checks log" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Dash v9 &amp; Server</span>
+          <strong>Trade Checks — Live Decision Audit Log</strong>
+          Every evaluated signal from <code>MX_MAIN</code> and <code>MX_CONT</code> with score, pass/block status, and <code>✓</code> / <code>✗</code> block counts.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-shot" data-category="dash">
+        <div class="gallery-media" data-lightbox data-caption="ZALIZMAN DASH v9 — Server Config: Blocked Pairs wildcards, Direction Bias per pair, Runaway Protection after a big TP, and Zone Clustering.">
+          <img src="images/conf.jpg" alt="ZALIZMAN DASH v9 Server Config screen" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Dash v9 &amp; Server</span>
+          <strong>Server Config — Risk &amp; Zone Controls</strong>
+          Blocked Pairs wildcards (<code>*JPY</code>), per-pair Direction Bias, post-TP Runaway Protection, and Zone Clustering.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-shot" data-category="dash">
+        <div class="gallery-media" data-lightbox data-caption="ZALIZMAN DASH v9 — AI Trading Assistant powered by Groq (LLaMA 3.3) with live access to trade checks, active sessions, currency strength, and Telegram chat.">
+          <img src="images/ai.jpg" alt="ZALIZMAN DASH v9 AI Trading Assistant" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Dash v9 &amp; Server</span>
+          <strong>AI Trading Assistant (Groq LLaMA 3.3 + Telegram)</strong>
+          Interactive chat wired into recent trade checks, active pair sessions, and currency strength readings.
+        </figcaption>
+      </figure>
+
+      <!-- cTrader Chart screenshots (uncropped) -->
+      <figure class="gallery-shot" data-category="ctrader">
+        <div class="gallery-media" data-lightbox data-caption="GapTrader_ServerEdition v2.9 in cTrader: BLUE entry box (ImmediateBreakout, Basic sequence), spread filter, Telegram settings, and Dash v9 server sync.">
+          <img src="images/gap.jpg" alt="GapTrader_ServerEdition v2.9 running in cTrader" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">cTrader Charts</span>
+          <strong>GapTrader_ServerEdition v2.9 in cTrader</strong>
+          Live BLUE entry box HUD, spread guard, Basic sequence status, Telegram notifications, and Server Check parameters.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-shot" data-category="ctrader">
+        <div class="gallery-media" data-lightbox data-caption="LineHelper_Pro in cTrader (Advanced sequence mode): Red Top/Bot sell box, Purple activation, Green liquidity gates, White activation, and Blue Top/Bot buy box.">
+          <img src="images/linehelper-chart.jpg" alt="LineHelper_Pro 8-color chart setup in cTrader" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">cTrader Charts</span>
+          <strong>LineHelper_Pro — 8-Color Advanced Setup</strong>
+          Full chart layout with Red/Blue entry boxes, Purple &amp; White activation lines, Green liquidity gates, and indicator panel.
+        </figcaption>
+      </figure>
+
+      <!-- Maritime Emblems (1:1 square, with parchment blend for TradeControl) -->
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media" data-lightbox data-caption="GapTrader Bot — maritime emblem for the 8-color box &amp; line execution cBot.">
+          <img src="images/gaptrader.jpg" alt="GapTrader Bot maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>GapTrader Bot</strong>
+          8-color box and line automation for structured range &amp; zone setups.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media" data-lightbox data-caption="FutureTrader Bot — sextant and spyglass emblem for forward-looking trendline trading.">
+          <img src="images/futuretrader.jpg" alt="FutureTrader Bot maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>FutureTrader Bot</strong>
+          Structural trendline and channel automation for multi-day moves.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media" data-lightbox data-caption="MatrixBasket Hybrid — maritime emblem for the multi-currency strength cBot.">
+          <img src="images/matrix-indicator.jpg" alt="MatrixBasket Hybrid maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>MatrixBasket Hybrid</strong>
+          Multi-currency strength scoring across W1, D1, H4, and H1.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media thumb-parchment" data-lightbox data-caption="TradeControl Dashboard — helm, barometer, and anchor emblem for multi-pair risk oversight.">
+          <img src="images/tradecontrol.jpg" alt="TradeControl Dashboard maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>TradeControl Dashboard</strong>
+          Multi-pair PnL oversight, break-even controls, and drawdown guardrails.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media" data-lightbox data-caption="Matrix Validation Server — brass vacuum-tube signal filter emblem for ZALIZMAN DASH v9.">
+          <img src="images/ai-validator.jpg" alt="Matrix Validation Server maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>Matrix Validation Server</strong>
+          45-block validation server and multi-provider AI gate.
+        </figcaption>
+      </figure>
+
+      <figure class="gallery-emblem" data-category="emblems">
+        <div class="gallery-media thumb-trim" data-lightbox data-caption="LineHelper_Pro — nautical compass and dividers emblem for the 8-color chart indicator.">
+          <img src="images/linehelper.jpg" alt="LineHelper Pro maritime emblem" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="cap-tag">Maritime Emblems</span>
+          <strong>LineHelper_Pro</strong>
+          Quick 8-color trigger lines and box placement inside cTrader.
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -96,11 +197,15 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 zalizman.se</span>
-    <span><a href="https://payhip.com/ZalizmanTrading" target="_blank" rel="noopener">Payhip</a> · <a href="mailto:zalizman@pm.me">zalizman@pm.me</a></span>
-    <span class="footer-note">Hobby project — runs on a demo account. Trading involves risk; past performance is not indicative of future results.</span>
+    <span class="footer-links">
+      <a href="https://github.com/zalizman" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:zalizman@pm.me">zalizman@pm.me</a>
+    </span>
+    <span class="footer-note">Personal hobby project — built and tested on a cTrader demo account. Not financial advice; trading involves risk.</span>
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>
-

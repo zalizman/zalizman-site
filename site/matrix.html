@@ -3,86 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matrix Validation Server | zalizman.se</title>
-  <meta name="description" content="44 rules. One AI. No bad trades. The Matrix Validation Server validates every signal before a single order is placed.">
+  <title>Matrix Validation Server (Dash v9) | zalizman.se</title>
+  <meta name="description" content="ZALIZMAN DASH v9: a Python validation server with 45 Plus/Minus/Fail filter blocks, live Trade Checks audit logs, Runaway Protection, Zone Clustering, and a multi-provider AI Trading Assistant.">
   <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-  <style>
-    :root {
-      --bg: #0a1524; --bg-soft: #0f1f35; --surface: #132239; --surface-2: #182b47;
-      --border: #24395c; --fg: #e9eef6; --muted: #9db0c9;
-      --brass: #d9a93c; --brass-bright: #f0c96a; --rope: #b98c4a; --sea: #4da3ff;
-      --green: #3fbf7f; --danger: #d64545; --maxw: 1120px;
-      --font-display: Georgia, 'Times New Roman', serif;
-      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-body); background:
-      radial-gradient(1100px 500px at 80% -8%, rgba(77,163,255,.10), transparent 60%),
-      radial-gradient(800px 400px at 10% 0%, rgba(217,169,60,.08), transparent 55%),
-      var(--bg); color: var(--fg); line-height: 1.65; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--brass-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-    .rope-line { height: 3px; border: 0; margin: 0; background: repeating-linear-gradient(115deg, var(--rope) 0 14px, var(--brass) 14px 22px, var(--rope) 22px 36px); opacity: .55; }
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(10,21,36,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .site-header .wrap { display: flex; align-items: center; gap: 18px; padding: 10px 22px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .12em; color: var(--fg); font-size: 1rem; }
-    .brand:hover { text-decoration: none; }
-    .brand img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--rope); }
-    nav.main-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    nav.main-nav a { color: var(--muted); padding: 8px 12px; border-radius: 8px; font-size: .95rem; }
-    nav.main-nav a:hover { color: var(--fg); background: var(--bg-soft); text-decoration: none; }
-    nav.main-nav a.active { color: var(--brass-bright); }
-    .btn { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 1rem; border: 1px solid transparent; transition: transform .12s ease; cursor: pointer; }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-brass { background: linear-gradient(135deg, var(--brass), var(--rope)); color: #10192b; box-shadow: 0 4px 18px rgba(217,169,60,.28); }
-    .btn-sm { padding: 8px 16px; font-size: .9rem; }
-    nav.main-nav a.btn-brass { color: #10192b; }
-    .page-hero { padding: 52px 0 40px; text-align: center; }
-    .page-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 0 0 12px; }
-    .page-hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 1.15rem; }
-    section { padding: 48px 0; }
-    .section-title { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; margin: 0 0 8px; }
-    .section-title.centered { text-align: center; }
-    .section-sub { color: var(--muted); max-width: 680px; margin: 0 auto 30px; text-align: center; }
-    .section-soft { background: rgba(19,34,57,.45); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-    .story p { margin: 0 0 12px; }
-    .story img { border-radius: 12px; border: 1px solid var(--border); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
-    .info-card h3 { font-family: var(--font-display); font-weight: 400; margin: 0 0 10px; font-size: 1.2rem; color: var(--brass-bright); }
-    .info-card p { margin: 0 0 8px; color: var(--fg); font-size: .95rem; }
-    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
-    .feature-list { margin: 0; padding-left: 20px; color: var(--fg); font-size: .95rem; max-width: 640px; }
-    .feature-list li { margin-bottom: 10px; }
-    .feature-list strong { color: var(--brass-bright); }
-    .site-footer { padding: 30px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
-    .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .footer-note { flex-basis: 100%; font-size: .8rem; opacity: .8; }
-    .cta-band { padding: 46px 0; text-align: center; background: linear-gradient(180deg, rgba(217,169,60,.10), rgba(217,169,60,.02)); border-top: 1px solid var(--border); }
-    .cta-band h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; margin: 0 0 8px; }
-    .cta-band p { color: var(--muted); margin: 0 0 20px; }
-    @media (max-width: 900px) { .story, .grid-2, .info-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 600px) { .site-header .wrap { flex-wrap: wrap; } nav.main-nav { margin-left: 0; width: 100%; justify-content: center; } }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <img src="images/logo.jpg" alt="Zalizman">
+      <img src="images/logo.jpg" alt="Zalizman — the rooster captain at the helm">
       <span>ZALIZMAN</span>
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="cbots.html">cBots</a>
-      <a href="matrix.html" class="active">Matrix</a>
+      <a href="matrix.html" class="active" aria-current="page">Matrix</a>
+      <a href="flow.html">Flow</a>
       <a href="pics.html">Gallery</a>
-      <a href="https://payhip.com/ZalizmanTrading" class="btn btn-brass btn-sm" target="_blank" rel="noopener">Buy on Payhip</a>
     </nav>
   </div>
 </header>
@@ -90,97 +29,173 @@
 
 <section class="page-hero">
   <div class="wrap">
+    <span class="eyebrow">ZALIZMAN DASH v9 · Validation Engine</span>
     <h1>Matrix Validation Server</h1>
-    <p>44 rules. One AI. No bad trades.</p>
+    <p>45 configurable filter blocks, a real-time Trade Checks audit log, live risk controls, and a multi-provider AI assistant — sitting between your cBots and the market.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap story">
+  <div class="wrap story align-center">
     <div>
-      <p>Every trading system has the same problem. The setup looks good. The chart agrees. And then the trade opens at exactly the wrong moment — wrong session, correlated pair already running, spread too wide, trend actually pointing the other way.</p>
-      <p><strong>The Matrix Validation Server exists to catch that moment before it costs you.</strong></p>
+      <h3>Catching the bad moment before the order fires</h3>
+      <p>Every automated strategy runs into the same trap: the chart setup looks textbook, and then the order opens during a dead session, right before high-impact news, with a stale PSAR flip, or on a fourth correlated JPY pair.</p>
+      <p><strong>ZALIZMAN DASH v9 exists to check every angle automatically before a single order hits cTrader.</strong></p>
+      <p class="muted">The web dashboard exposes the entire engine across live tabs: <code>Live</code>, <code>Analytics</code>, <code>Scanner</code>, <code>Analyzer</code>, <code>Blocks</code>, <code>Checks</code>, <code>Config</code>, <code>Momentum</code>, <code>Trades</code>, <code>AI Chat</code>, and <code>FAQ</code>.</p>
     </div>
     <div>
-      <img src="images/ai-validator.jpg" alt="Matrix Validation Server dashboard" loading="lazy">
+      <div class="card">
+        <div class="thumb">
+          <img src="images/ai-validator.jpg" alt="Matrix Validation Server maritime emblem" loading="lazy">
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<hr class="rope-line">
+
 <section class="section-soft">
   <div class="wrap">
-    <h2 class="section-title centered">How it works</h2>
-    <p class="section-sub">Every signal from your cBot goes through the server before a single order is placed. The server doesn't guess. It runs the signal through 44 individual filter blocks, one by one, each checking a specific condition.</p>
+    <h2 class="section-title">45 Filter Blocks — Plus / Minus / Fail scoring</h2>
+    <p class="section-sub">Every incoming signal is evaluated against 45 individual filter blocks (tunable per signal type, such as Continuous Trend or Gapbot). Each block carries a weight (<code>W</code>), parameter (<code>P</code>), optional Required flag, and one of three modes.</p>
+
+    <div class="score-legend">
+      <div class="score-item">
+        <span class="score-tag tag-plus">Plus</span>
+        <p>Adds its weighted points to the signal score whenever the condition passes.</p>
+      </div>
+      <div class="score-item">
+        <span class="score-tag tag-minus">Minus</span>
+        <p>Subtracts points if the condition fails (for example, stretched RSI or late Friday entries).</p>
+      </div>
+      <div class="score-item">
+        <span class="score-tag tag-fail">Fail</span>
+        <p>Hard-blocks the trade immediately if failed — spread, daily loss limit, news window, or stale PSAR.</p>
+      </div>
+      <div class="score-item">
+        <span class="score-tag tag-req">★ Required</span>
+        <p>Must pass regardless of the total score (paired with a configurable <code>Min Score</code>, e.g. 32 / 59).</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 26px;">
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 — Block Filters (45 blocks): Core zone &amp; trend rules plus Session &amp; Time filters with Plus, Minus, Fail, and Required controls.">
+          <img src="images/dash1.jpg" alt="ZALIZMAN DASH v9 Core and Session filter blocks" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Core &amp; Session Blocks (Blocks 1–14)</strong>
+          Adaptive gap strength, S/D zone validation, fresh touches, H4 trend alignment, manual zone bonus, box activation, London/NY overlap, and pair-session gates.
+        </figcaption>
+      </figure>
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 — Technical, Pattern, PSAR, FVG &amp; Risk filter blocks with Min Score 32 / max 59.">
+          <img src="images/dash2.jpg" alt="ZALIZMAN DASH v9 Technical, PSAR, FVG and Risk filter blocks" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Patterns, PSAR, FVG &amp; Risk Blocks (Min Score: 32 / 59)</strong>
+          H1+H4 agreement, RSI/ATR, candlestick &amp; chart patterns, smart pullback, PSAR flip timing (3–8 bars), fresh FVG checks, correlation, max positions, spread, and news protection.
+        </figcaption>
+      </figure>
+    </div>
+
     <div class="info-grid">
       <div class="info-card">
-        <h3>Session filters</h3>
-        <p>Is this a valid trading window for this pair, or is liquidity too thin?</p>
+        <h3>Core &amp; Zone Structure</h3>
+        <p>Checks adaptive gap strength, proximity to valid S/D zones, fresh zone touch counts, H4 trend alignment, manual-zone bonuses, and box activation / distance.</p>
       </div>
       <div class="info-card">
-        <h3>Trend filters</h3>
-        <p>Is price actually moving in the direction the bot wants to trade, or just retracing?</p>
+        <h3>Session &amp; Time Gates</h3>
+        <p>Weights London (08–16), New York (13–21), and LDN/NY overlap (13–16), penalizes Mondays and Friday afternoons, and hard-blocks pairs outside optimal sessions.</p>
       </div>
       <div class="info-card">
-        <h3>Strength filters</h3>
-        <p>Is the currency behind the signal showing real momentum, or is it flat?</p>
+        <h3>Multi-TF &amp; Momentum</h3>
+        <p>Confirms H1+H4 alignment, RSI 30–70, normal ATR range, price on the right side of the moving average, momentum alignment, and currency strength divergence.</p>
       </div>
       <div class="info-card">
-        <h3>PSAR filters</h3>
-        <p>Has the parabolic SAR confirmed the move on the relevant timeframes?</p>
+        <h3>Patterns &amp; Smart Pullback</h3>
+        <p>Scores candlestick and chart patterns, volume/momentum confirmation, multi-pattern agreement, zone-type match (bullish at demand), and zone + RSI + MA pullbacks.</p>
       </div>
       <div class="info-card">
-        <h3>Risk filters</h3>
-        <p>Is there already too much exposure on correlated pairs? Is drawdown within limits?</p>
+        <h3>PSAR Timing &amp; Fresh FVG</h3>
+        <p>Rewards PSAR flips in the 3–8 bar sweet spot while hard-blocking flips that are too fresh (&lt;3 bars) or too old (&gt;10 bars), plus Fair Value Gap proximity and freshness.</p>
       </div>
       <div class="info-card">
-        <h3>...and 39 more</h3>
-        <p>Spread, zones, divergence, momentum, box structure, direction bias — every angle a careful trader would check by hand, checked automatically on every signal.</p>
+        <h3>Hard Risk &amp; News Guards</h3>
+        <p>Enforces max open positions (e.g. 8), max per currency (3), daily pip loss limit, spread gate, high-impact news buffers, excessive news volatility, and runaway protection.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap story">
-    <div>
-      <h2 class="section-title">The AI layer</h2>
-      <p>The last check isn't a rule. It's a question.</p>
-      <p>The server sends the full signal context — pair, direction, score, zone data, session, ATR, RSI, currency strength readings — to a large language model. The AI layer runs with automatic provider fallback: if the primary model is unreachable, the next one takes over, so a single provider outage never blocks a trade.</p>
-      <p>The AI reads everything and returns one of two answers: <strong>ALLOW</strong> or <strong>BLOCK</strong>. It also explains why. Every decision is logged — what the AI saw, what it concluded, and how long it took. Response time is typically under two seconds.</p>
-      <p>This isn't AI for the sake of AI. The 44 filters handle the mechanical rules. The AI handles the context — the things that are hard to express as a rule but obvious when you see the full picture.</p>
-    </div>
-    <div>
-      <img src="images/dash1.jpg" alt="Live dashboard — the system's decisions in real time" loading="lazy">
+  <div class="wrap">
+    <h2 class="section-title">Trade Checks log &amp; Live Server Config</h2>
+    <p class="section-sub">Nothing happens in the dark. Every signal is logged row by row, and global guardrails can be tuned live in the browser without restarting cTrader.</p>
+
+    <div class="grid-2">
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 — Trade Checks log showing timestamp, pair, direction, bot (MX_MAIN / MX_CONT), score, status, and passed/failed block counts.">
+          <img src="images/checks.jpg" alt="ZALIZMAN DASH v9 Trade Checks log table" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Trade Checks Audit Table</strong>
+          Filterable by bot (<code>MX_MAIN</code>, <code>MX_CONT</code>, etc.). Shows time, pair, direction, score (e.g. 32–41), pass/block verdict, and exact <code>✓</code> / <code>✗</code> block tallies. Click any row in the app to inspect individual blocks.
+        </figcaption>
+      </figure>
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 — Config tab: Blocked Pairs wildcards, Direction Bias per pair, Runaway Protection after a large TP, and Zone Clustering merge distance.">
+          <img src="images/conf.jpg" alt="ZALIZMAN DASH v9 Config settings" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Live Config Guardrails</strong>
+          Set wildcard <strong>Blocked Pairs</strong> (e.g. <code>*JPY</code>), per-pair <strong>Direction Bias</strong> (<code>USDCHF:BUY, EURUSD:SELL</code>), post-TP <strong>Runaway Protection</strong> (cooldown, pullback %, reduced lot multiplier), and <strong>Zone Clustering</strong> (merge nearby zones within X pips).
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
+
+<hr class="rope-line">
 
 <section class="section-soft">
-  <div class="wrap">
-    <h2 class="section-title centered">The result</h2>
-    <div class="wrap" style="display:flex; justify-content:center; margin-top:26px;">
+  <div class="wrap story align-center">
+    <div>
+      <h2 class="section-title left">AI Gate &amp; AI Trading Assistant</h2>
+      <p>The 45 filter blocks handle the mechanical rules. After a signal clears the rule blocks, the AI layer evaluates the broader context — pair, direction, score, zone structure, session, ATR, RSI, and currency strength — and returns <strong>APPROVE</strong> or <strong>BLOCK</strong> with reasoning.</p>
+      <p>Both the Signal AI gate and the interactive chat support multiple providers with automatic fallback so a single API outage doesn't stall the system:</p>
       <ul class="feature-list">
-        <li>Signals that would have opened losing trades during dead sessions — <strong>blocked</strong>.</li>
-        <li>Signals that looked fine on one pair but were correlated with three others already running — <strong>blocked</strong>.</li>
-        <li>Signals that passed every mechanical rule but arrived during a high-impact news window — <strong>blocked</strong>.</li>
-        <li>Signals that were genuinely good — <strong>allowed</strong>, with SL and TP already calculated, position size confirmed, Telegram notification sent.</li>
+        <li><strong>Groq (LLaMA 3.3)</strong> — fast primary inference for live signal checks and chat.</li>
+        <li><strong>Kimi (Moonshot)</strong>, <strong>OpenRouter</strong> &amp; <strong>MiniMax</strong> — configured fallback and alternative models.</li>
+        <li><strong>Telegram Chat integration</strong> — ask the assistant about your latest trade checks, active sessions, or currency strength straight from Telegram.</li>
       </ul>
     </div>
-    <p class="section-sub" style="margin-top:28px;">The server runs in the background. You don't watch it. That's the point.</p>
+    <div>
+      <figure class="shot-figure">
+        <div class="shot-frame" data-lightbox data-caption="ZALIZMAN DASH v9 — AI Trading Assistant powered by Groq (LLaMA 3.3) with live access to recent trade checks, active pair sessions, currency strength data, and Telegram chat.">
+          <img src="images/ai.jpg" alt="ZALIZMAN DASH v9 AI Trading Assistant screen" loading="lazy">
+        </div>
+        <figcaption>
+          <strong>AI Trading Assistant (Groq LLaMA 3.3 + Telegram)</strong>
+          Live conversational view backed by the server's latest trade checks, active sessions, and currency strength readings.
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title centered">What it runs on</h2>
-    <div class="grid-2" style="margin-top:26px;">
+    <h2 class="section-title">What it runs on</h2>
+    <div class="grid-2">
       <div class="info-card">
-        <h3>A basic VPS</h3>
-        <p>5–10 euros a month from any provider. The server is a Python application — no heavy dependencies, no database beyond SQLite, no cloud services required beyond an API key for the AI provider.</p>
+        <h3>Lightweight Python + SQLite VPS</h3>
+        <p>Runs comfortably on a small Linux VPS (5–10 EUR/month). No heavy cluster or external database — just Python, SQLite for the full <code>trade_checks</code> history, and API keys for the chosen AI providers.</p>
       </div>
       <div class="info-card">
-        <h3>A live web dashboard</h3>
-        <p>Every signal check in real time — what came in, which blocks it passed, which it failed, and what the AI decided. You can watch your system think.</p>
+        <h3>Simple HTTP bridge from cTrader</h3>
+        <p>Any cBot that can send a JSON HTTP request — GapTrader_ServerEdition, FutureTrader, or MatrixBasket Hybrid — plugs directly into the validation endpoint with configurable timeouts and safe fallback behavior.</p>
       </div>
     </div>
   </div>
@@ -188,19 +203,27 @@
 
 <section class="cta-band">
   <div class="wrap">
-    <h2>Part of the ZaliMatrix ecosystem</h2>
-    <p>Connects to GapTrader, FutureTrader, and MatrixBasket Hybrid — or runs standalone as a filter layer for any cTrader cBot that can make an HTTP request.</p>
-    <a class="btn btn-brass" href="https://payhip.com/ZalizmanTrading" target="_blank" rel="noopener">Get the Matrix Validation Server</a>
+    <h2>Follow a signal from chart to log</h2>
+    <p>See how all five stages connect end-to-end — and how each link fails safely if anything goes offline.</p>
+    <div class="cta-row">
+      <a class="btn btn-brass" href="flow.html">Read the System Flow</a>
+      <a class="btn btn-ghost" href="mailto:zalizman@pm.me">Email zalizman@pm.me</a>
+    </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 zalizman.se</span>
-    <span><a href="https://payhip.com/ZalizmanTrading" target="_blank" rel="noopener">Payhip</a> · <a href="mailto:zalizman@pm.me">zalizman@pm.me</a></span>
-    <span class="footer-note">Hobby project — runs on a demo account. Trading involves risk; past performance is not indicative of future results.</span>
+    <span class="footer-links">
+      <a href="https://github.com/zalizman" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:zalizman@pm.me">zalizman@pm.me</a>
+    </span>
+    <span class="footer-note">Personal hobby project — built and tested on a cTrader demo account. Not financial advice; trading involves risk.</span>
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>
